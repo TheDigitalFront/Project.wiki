@@ -1,0 +1,147 @@
+# Content Structure
+
+## Site Map
+
+```
+The Digital Front
+├── Home (static front page)
+│   ├── Hero Section (featured article + sidebar articles)
+│   ├── Breaking News Ticker
+│   ├── Recent Blog Posts
+│   └── Opinions Section
+│
+├── Articles Archive (/article/)
+│   ├── Category Filter Tabs (Mobile Devices, Apple, Google, Samsung)
+│   ├── Date Range Filter
+│   └── Paginated Article Grid
+│
+├── Opinions Archive (/opinion/)
+│
+├── Trending in Tech
+│   └── Posts ordered by view count
+│
+├── About Us
+│   ├── Team (child page - member bios)
+│   └── Mission (child page - editorial values)
+│
+└── Single Post Views
+    ├── Article → linked opinions, video embed, source URL
+    └── Opinion → related article, author bio, pull quote
+```
+
+## Content Types
+
+### 1. Article (Custom Post Type)
+
+The primary content type for tech news and tutorials.
+
+| Property | Value |
+|----------|-------|
+| Slug | `/article/` |
+| Archive | `/article/` (uses `archive-article.php`) |
+| Supports | Title, Editor, Thumbnail, Excerpt |
+| Taxonomy | Category (shared with standard posts) |
+| REST API | Enabled |
+
+**Custom Fields (ACF):**
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `video_embed` | Text | Video embed URL (YouTube, Vimeo) - rendered via `wp_oembed_get()` |
+| `reading_time` | Number | Estimated reading time in minutes (minimum: 1) |
+| `source_url` | URL | Link to the original source material |
+
+### 2. Opinion (Custom Post Type)
+
+Opinion and editorial pieces linked to articles.
+
+| Property | Value |
+|----------|-------|
+| Slug | `/opinion/` |
+| Archive | `/opinion/` |
+| Supports | Title, Editor, Thumbnail, Excerpt, Custom Fields |
+| REST API | Enabled |
+
+**Custom Fields (ACF):**
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `author_bio` | Textarea | Short biography of the opinion writer |
+| `pull_quote` | Textarea | Key highlighted quote from the piece |
+| `related_article` | Relationship | Links to one or more Article CPT posts |
+
+### 3. Review (Custom Post Type - Planned)
+
+Product reviews with ratings and media galleries. Owned by Jeremiah.
+
+### 4. Standard Posts
+
+WordPress default posts used for general blog content. Displayed in the "From the Blog" section on the home page.
+
+## Page Templates
+
+### front-page.php (Home Page)
+- Queries the 8 most recent articles via `WP_Query`
+- Displays the newest article as a full-width hero with overlay text
+- Shows up to 3 articles in a stacked sidebar beside the hero
+- Includes an empty state fallback when no articles exist
+- Secondary query for 4 recent standard blog posts
+- Opinions grid section at the bottom
+
+### single.php (Single Post / Article / Opinion)
+- Breadcrumb navigation (Yoast)
+- Post type label badge (Article / Opinion)
+- Publishing date and reading time display
+- Full-width featured image
+- Author info block with avatar, name, and role
+- Social sharing buttons (X/Twitter, LinkedIn, Copy Link)
+- Video embed container (for articles with `video_embed` field)
+- Main content area
+- For Articles: queries and displays linked Opinion posts that reference this article
+- For Opinions: displays the related Article from the ACF relationship field
+- Source URL link (articles only)
+- Tags display
+- Previous / Next post navigation
+
+### archive-article.php (Article Archive)
+- Breadcrumb navigation
+- Archive header with title and description
+- Embeds `[tdf_category_filter per_page="9"]` shortcode for filtering and pagination
+
+### page.php (Generic Pages)
+- Centered narrow-width layout (760px max)
+- Breadcrumb navigation
+- Page title and content
+
+### header.php
+- Custom logo with fallback to site name text
+- Primary navigation menu with fallback function
+- Mobile hamburger toggle with Escape key and click-outside dismissal
+- Breaking News ticker via `[tdf_breaking_news]` shortcode
+
+### footer.php
+- Copyright notice
+- `wp_footer()` hook for scripts
+
+## Categories
+
+The following categories are seeded automatically during setup:
+
+- Mobile Devices
+- Apple
+- Google
+- Samsung
+
+These categories are shared between Articles and standard Posts, enabling cross-content-type filtering via the category filter shortcode.
+
+## Navigation Menu Structure
+
+The primary navigation menu is built automatically by `setup.php`:
+
+```
+Home | Trending (if page exists) | About ▾
+                                     ├── Team
+                                     └── Mission
+```
+
+The menu supports dropdown sub-items and is styled as pill-shaped nav links in the header.
