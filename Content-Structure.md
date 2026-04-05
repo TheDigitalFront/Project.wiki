@@ -7,15 +7,17 @@ The Digital Front
 ├── Home (static front page)
 │   ├── Hero Section (featured article + sidebar articles)
 │   ├── Breaking News Ticker
-│   ├── Recent Blog Posts
-│   └── Opinions Section
+│   └── Recent Blog Posts
 │
 ├── Articles Archive (/article/)
 │   ├── Category Filter Tabs (Mobile Devices, Apple, Google, Samsung)
 │   ├── Date Range Filter
 │   └── Paginated Article Grid
 │
-├── Opinions Archive (/opinion/)
+├── Reviews Archive (/review/)
+│   ├── Rating Filter (1–5 stars)
+│   ├── Search
+│   └── Paginated Review Grid
 │
 ├── Trending in Tech
 │   └── Posts ordered by view count
@@ -26,7 +28,8 @@ The Digital Front
 │
 └── Single Post Views
     ├── Article → linked opinions, video embed, source URL
-    └── Opinion → related article, author bio, pull quote
+    ├── Opinion → related article, author bio, pull quote
+    └── Review  → product card, star rating, product image
 ```
 
 ## Content Types
@@ -53,12 +56,13 @@ The primary content type for tech news and tutorials.
 
 ### 2. Opinion (Custom Post Type)
 
-Opinion and editorial pieces linked to articles.
+Opinion and editorial pieces linked to articles. Opinions do not have a standalone archive page — they appear only under their related article on single post views.
 
 | Property | Value |
 |----------|-------|
 | Slug | `/opinion/` |
-| Archive | `/opinion/` |
+| Archive | Disabled |
+| Taxonomy | Tags (standard WP `post_tag`) |
 | Supports | Title, Editor, Thumbnail, Excerpt, Custom Fields |
 | REST API | Enabled |
 
@@ -70,9 +74,24 @@ Opinion and editorial pieces linked to articles.
 | `pull_quote` | Textarea | Key highlighted quote from the piece |
 | `related_article` | Relationship | Links to one or more Article CPT posts |
 
-### 3. Review (Custom Post Type - Planned)
+### 3. Review (Custom Post Type)
 
-Product reviews with ratings and media galleries. Owned by Jeremiah.
+Product and tech reviews with star ratings.
+
+| Property | Value |
+|----------|-------|
+| Slug | `/review/` |
+| Archive | `/review/` (uses `archive-review.php`) |
+| Supports | Title, Editor, Thumbnail, Excerpt, Custom Fields |
+| REST API | Enabled |
+
+**Custom Fields (ACF):**
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `rating` | Number | Star rating from 1 to 5 |
+| `product_name` | Text | Name of the product being reviewed |
+| `product_image` | Image | Product image for the review card |
 
 ### 4. Standard Posts
 
@@ -85,8 +104,9 @@ WordPress default posts used for general blog content. Displayed in the "From th
 - Displays the newest article as a full-width hero with overlay text
 - Shows up to 3 articles in a stacked sidebar beside the hero
 - Includes an empty state fallback when no articles exist
+- All Articles section with category filter shortcode
 - Secondary query for 4 recent standard blog posts
-- Opinions grid section at the bottom
+- What We Cover topic grid, stats bar, newsletter CTA, and quick links
 
 ### single.php (Single Post / Article / Opinion)
 - Breadcrumb navigation (Yoast)
@@ -145,3 +165,5 @@ Home | Trending (if page exists) | About ▾
 ```
 
 The menu supports dropdown sub-items and is styled as pill-shaped nav links in the header.
+
+Note: The Opinions archive link was removed from the nav menu because the Opinion CPT archive is disabled.

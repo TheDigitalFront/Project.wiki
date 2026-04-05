@@ -12,7 +12,7 @@ The project demonstrates proficiency in WordPress development through the creati
 
 - **Custom Child Theme** built on Twenty Twenty-Five with 37KB+ of hand-written CSS and modular PHP architecture
 - **Three Custom Post Types** (Article, Opinion, Review) each with tailored ACF field groups for structured content entry
-- **Magazine-Style Home Page** featuring a hero section with the latest article, a sidebar of recent posts, and an opinions grid
+- **Magazine-Style Home Page** featuring a hero section with the latest article, a sidebar of recent posts, filterable article grid, and stats bar
 - **Advanced Content Filtering** via a custom shortcode providing category tabs, date range filtering, and paginated results
 - **Breaking News Ticker** implemented as a standalone WordPress plugin with admin settings for speed, headline count, and enable/disable control
 - **User Registration and Comments** with moderated discussion enabled site-wide

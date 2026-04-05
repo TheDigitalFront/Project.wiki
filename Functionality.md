@@ -64,24 +64,26 @@ User management is configured automatically during theme setup and enhanced with
 
 ### Registration
 - Front-end user registration is enabled (`users_can_register = 1`)
-- New users are assigned the **Subscriber** role by default
-- Registration allows readers to participate in site discussions
+- New users are assigned the **Contributor** role by default
+- Registration allows new writers to submit content for editorial review
 
 ### Role Hierarchy
 
-| Role | Capabilities |
-|------|-------------|
-| Administrator | Full site management, plugin/theme control |
-| Editor | Manage and publish all content, moderate comments |
-| Contributor | Write and submit content for review |
-| Subscriber | Read content and post comments |
+| Role | Content Capabilities | Admin Capabilities |
+|------|---------------------|-------------------|
+| Administrator | Create, edit, publish, and delete all content (articles, opinions, reviews, posts) | Full site management — plugins, themes, settings, user management |
+| Editor | Create, edit, publish, and delete all content including other authors' posts | Moderate comments, manage categories and tags |
+| Contributor | Create and edit own posts (articles, opinions, reviews) — **cannot publish** (must submit for review) | No admin access beyond own draft management |
+| Subscriber | Read published content and post comments | No content creation or admin access |
+
+**Key distinction:** Because all three CPTs (Article, Opinion, Review) use `capability_type => 'post'`, WordPress post capabilities apply uniformly. Contributors can draft content for any CPT but an Editor or Administrator must publish it. ACF fields (including star ratings on Reviews) are visible to any role that can edit the post.
 
 The Members plugin provides a UI for fine-grained capability management, allowing the team to customize what each role can do beyond WordPress defaults.
 
 ### Comments
 - Comments are enabled site-wide (`default_comment_status = open`)
-- First-time commenters require moderation (`comment_moderation = 1`)
-- Commenters must provide name and email (`require_name_email = 1`)
+- First-time commenters require moderation (`require_name_email = 1`, first comment held for approval)
+- Commenters must provide name and email
 
 ## Search
 
@@ -144,7 +146,7 @@ The theme includes a one-time setup routine (`inc/setup.php`) gated by a version
 4. Seeds categories: Mobile Devices, Apple, Google, Samsung
 5. Builds the primary navigation menu with correct parent-child hierarchy
 6. Enables Yoast SEO breadcrumbs
-7. Enables front-end user registration with Subscriber as default role
+7. Enables front-end user registration with Contributor as default role
 8. Enables comments site-wide with first-comment moderation
 9. Flushes rewrite rules for custom post type permalinks
 
