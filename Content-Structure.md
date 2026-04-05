@@ -42,9 +42,13 @@ The primary content type for tech news and tutorials.
 |----------|-------|
 | Slug | `/article/` |
 | Archive | `/article/` (uses `archive-article.php`) |
-| Supports | Title, Editor, Thumbnail, Excerpt |
+| Supports | Title, Editor, Thumbnail, Excerpt, Comments |
 | Taxonomy | Category (shared with standard posts) |
 | REST API | Enabled |
+
+**Digital Content Types:**
+1. **Text** — Long-form written content via the block editor (body text, headings, lists, code blocks)
+2. **Video** — Embedded video from YouTube or Vimeo via the `video_embed` ACF field, rendered with `wp_oembed_get()`
 
 **Custom Fields (ACF):**
 
@@ -63,8 +67,12 @@ Opinion and editorial pieces linked to articles. Opinions do not have a standalo
 | Slug | `/opinion/` |
 | Archive | Disabled |
 | Taxonomy | Tags (standard WP `post_tag`) |
-| Supports | Title, Editor, Thumbnail, Excerpt, Custom Fields |
+| Supports | Title, Editor, Thumbnail, Excerpt, Custom Fields, Comments |
 | REST API | Enabled |
+
+**Digital Content Types:**
+1. **Text** — Editorial opinion content with highlighted pull quotes via the `pull_quote` ACF field
+2. **Images** — Featured images (thumbnails) displayed on single views and in linked opinion cards
 
 **Custom Fields (ACF):**
 
@@ -82,8 +90,12 @@ Product and tech reviews with star ratings.
 |----------|-------|
 | Slug | `/review/` |
 | Archive | `/review/` (uses `archive-review.php`) |
-| Supports | Title, Editor, Thumbnail, Excerpt, Custom Fields |
+| Supports | Title, Editor, Thumbnail, Excerpt, Custom Fields, Comments |
 | REST API | Enabled |
+
+**Digital Content Types:**
+1. **Text** — Written review content with structured product metadata (product name, star rating)
+2. **Images** — Product images via the `product_image` ACF field, displayed in the review product card
 
 **Custom Fields (ACF):**
 
@@ -108,25 +120,36 @@ WordPress default posts used for general blog content. Displayed in the "From th
 - Secondary query for 4 recent standard blog posts
 - What We Cover topic grid, stats bar, newsletter CTA, and quick links
 
-### single.php (Single Post / Article / Opinion)
+### single.php (Single Post / Article / Opinion / Review)
 - Breadcrumb navigation (Yoast)
-- Post type label badge (Article / Opinion)
+- Post type label badge (Article / Opinion / Review)
 - Publishing date and reading time display
 - Full-width featured image
 - Author info block with avatar, name, and role
 - Social sharing buttons (X/Twitter, LinkedIn, Copy Link)
 - Video embed container (for articles with `video_embed` field)
+- Review product card with star rating (for reviews)
 - Main content area
 - For Articles: queries and displays linked Opinion posts that reference this article
 - For Opinions: displays the related Article from the ACF relationship field
 - Source URL link (articles only)
 - Tags display
+- "You may also like" related posts by shared tags
+- **Comment section** with threaded replies (enabled on all post types)
 - Previous / Next post navigation
 
 ### archive-article.php (Article Archive)
 - Breadcrumb navigation
 - Archive header with title and description
 - Embeds `[tdf_category_filter per_page="9"]` shortcode for filtering and pagination
+
+### archive-review.php (Review Archive)
+- Breadcrumb navigation
+- Archive header with title and description
+- Search input for reviews
+- Rating filter pills (1-5 stars)
+- Active filter indicator with result count and clear button
+- Paginated review card grid with star ratings, product names, and excerpts
 
 ### page.php (Generic Pages)
 - Centered narrow-width layout (760px max)

@@ -81,9 +81,12 @@ User management is configured automatically during theme setup and enhanced with
 The Members plugin provides a UI for fine-grained capability management, allowing the team to customize what each role can do beyond WordPress defaults.
 
 ### Comments
-- Comments are enabled site-wide (`default_comment_status = open`)
-- First-time commenters require moderation (`require_name_email = 1`, first comment held for approval)
-- Commenters must provide name and email
+- Comments are enabled on all post types (Article, Opinion, Review, and standard Posts) via `'comments'` in each CPT's `supports` array
+- Comments are rendered on single post views via `comments_template()` with threaded reply support
+- Default comment status is open site-wide (`default_comment_status = open`)
+- First-time commenters require moderation (`comment_moderation = 1`)
+- Commenters must provide name and email (`require_name_email = 1`)
+- Subscribers and logged-in users can post comments; anonymous visitors must provide name and email
 
 ## Search
 
